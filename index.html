@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Digital Detective by Abhinav is a free browser-based educational tool for image metadata, file analysis and SHA-256 integrity checks.">
+  <meta name="theme-color" content="#101827">
+  <title>Digital Detective by Abhinav | File & Image Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Digital Detective home">
+      <span class="brand-icon">⌕</span>
+      <span><strong>DIGITAL DETECTIVE</strong><small>BY ABHINAV</small></span>
+    </a>
+    <nav><a href="#tools">Tools</a><a href="#how">How it works</a><a href="#about">About</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> FREE BROWSER-BASED TOOL</div>
+      <h1>Investigate.<br><span>Analyze. Understand.</span></h1>
+      <p class="hero-copy">Explore image details, inspect available metadata and compare file fingerprints with simple digital forensics tools.</p>
+      <a class="primary-link" href="#tools">Explore the tools <span>→</span></a>
+      <div class="privacy-note"><span>🔒</span> Your selected files are processed locally in your browser. They are not uploaded by this website.</div>
+    </section>
+
+    <section id="tools" class="section">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE TOOLKIT</div><h2>Digital investigation workspace</h2></div>
+        <span class="local-tag">LOCAL PROCESSING</span>
+      </div>
+
+      <div class="tool-grid">
+        <article class="panel image-panel">
+          <div class="panel-heading"><div class="tool-icon">▧</div><div><h3>Image Analyzer</h3><p>Inspect an image's basic properties and available EXIF metadata.</p></div></div>
+          <label class="dropzone" id="imageDrop">
+            <input type="file" id="imageInput" accept="image/*">
+            <span class="upload-symbol">＋</span>
+            <strong>Choose an image</strong>
+            <small>or drag and drop it here</small>
+            <small>Supported: common image formats</small>
+          </label>
+          <div id="imageResults" class="results hidden" aria-live="polite"></div>
+        </article>
+
+        <article class="panel hash-panel">
+          <div class="panel-heading"><div class="tool-icon">⌁</div><div><h3>SHA-256 Generator</h3><p>Calculate a cryptographic fingerprint for a file.</p></div></div>
+          <label class="file-button">Choose a file<input type="file" id="hashInput"></label>
+          <div id="hashResults" class="results hidden" aria-live="polite"></div>
+        </article>
+
+        <article class="panel compare-panel">
+          <div class="panel-heading"><div class="tool-icon">⇄</div><div><h3>File Integrity Comparison</h3><p>Compare two files using their SHA-256 fingerprints.</p></div></div>
+          <div class="two-files">
+            <label class="file-button secondary">Choose first file<input type="file" id="fileA"></label>
+            <label class="file-button secondary">Choose second file<input type="file" id="fileB"></label>
+          </div>
+          <button id="compareButton" class="action-button" disabled>Compare files</button>
+          <div id="compareResults" class="results hidden" aria-live="polite"></div>
+        </article>
+      </div>
+      <p class="small-print">Note: Metadata may be missing, incomplete or edited. A matching SHA-256 hash means the files have identical contents; a different hash means their contents differ. Neither result proves who created a file or whether an image is authentic.</p>
+    </section>
+
+    <section id="how" class="section explainer">
+      <div class="eyebrow">LEARN THE BASICS</div><h2>How does it work?</h2>
+      <div class="info-grid">
+        <div class="info-card"><span>01</span><h3>Select a file</h3><p>Choose a file stored on your own device. The browser reads it after you select it.</p></div>
+        <div class="info-card"><span>02</span><h3>Inspect its details</h3><p>Review file size, format, image dimensions and any supported EXIF fields found.</p></div>
+        <div class="info-card"><span>03</span><h3>Compare fingerprints</h3><p>SHA-256 creates a fixed-length digest that can help check whether two files match exactly.</p></div>
+      </div>
+    </section>
+
+    <section id="about" class="about panel">
+      <div class="eyebrow">ABOUT THIS PROJECT</div>
+      <h2>Built to make digital forensics easier to explore.</h2>
+      <p>Digital Detective by Abhinav is an educational project about file properties, image metadata and integrity checking. It is designed for learning and basic inspection—not as a forensic certification or proof of authenticity.</p>
+      <div class="tech-list"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Web Crypto API</span></div>
+    </section>
+  </main>
+
+  <footer><strong>Digital Detective by Abhinav</strong><span>Educational project · Version 1.0</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
